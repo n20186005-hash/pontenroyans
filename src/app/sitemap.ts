@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/maisons-suspendues-pont-en-royans',
     '/histoire-pont-en-royans',
     '/musee-eau-pont-en-royans',
+    '/grotte-de-choranche',
   ]
   return paths.map((path, index) => ({
     url: siteUrl + (path === '/' ? '' : path),

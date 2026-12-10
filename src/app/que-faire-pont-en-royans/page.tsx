@@ -119,7 +119,7 @@ export default function QueFairePage() {
                 <li>1. Point de vue sur les maisons suspendues et premiere sequence photo.</li>
                 <li>2. Balade dans le village et pause cafe ou dejeuner.</li>
                 <li>3. Passez place du Breuil ; l’exposition du Musée de l’Eau est actuellement fermée pour rénovation. <Link href="/musee-eau-pont-en-royans" className="underline">Voir ce qui reste accessible</Link>.</li>
-                <li>4. Vérifiez les routes avant de poursuivre vers les gorges de la Bourne ou Choranche.</li>
+                <li>4. Vérifiez les routes avant de poursuivre vers les gorges de la Bourne ou Choranche. <a href="/grotte-de-choranche" className="underline">Grotte de Choranche : fermeture pour travaux et préparation d’une future visite</a>.</li>
               </ol>
             </article>
 
