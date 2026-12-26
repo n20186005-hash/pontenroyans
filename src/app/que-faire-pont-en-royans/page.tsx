@@ -3,6 +3,14 @@ import Link from 'next/link'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import StructuredData from '../../components/StructuredData'
+import RoyansItineraries from '../../components/RoyansItineraries'
+import {
+  itineraryDescription,
+  itineraryFaqs,
+  itineraryIntro,
+  itineraryPath,
+  itineraryTitle,
+} from '../../data/royans-itineraries'
 import {
   attraction,
   queFaireActivities,
@@ -11,19 +19,17 @@ import {
   sources,
 } from '../../data/site-content'
 
-const pageUrl = `${siteUrl}/que-faire-pont-en-royans`
+const pageUrl = siteUrl + itineraryPath
 
 export const metadata: Metadata = {
-  title: 'Que faire à Pont-en-Royans ? Parcours et idées de visite',
-  description:
-    'Que faire à Pont-en-Royans ? Suivez le circuit du village, découvrez les maisons suspendues et vérifiez les conditions des visites alentours.',
+  title: 'Pont-en-Royans : carte et 5 itinéraires dans le Vercors',
+  description: itineraryDescription,
   alternates: {
-    canonical: '/que-faire-pont-en-royans',
+    canonical: itineraryPath,
   },
   openGraph: {
-    title: 'Que faire à Pont-en-Royans ? Parcours et idées de visite',
-    description:
-      'Parcours à pied dans le village et idées pour découvrir le Royans.',
+    title: itineraryTitle,
+    description: itineraryDescription,
     url: pageUrl,
     locale: 'fr_FR',
     type: 'article',
@@ -42,14 +48,23 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Que faire à Pont-en-Royans ? Parcours et idées de visite',
-    description:
-      'Guide pratique pour planifier une journee a Pont-en-Royans et autour du village.',
+    headline: itineraryTitle,
+    description: itineraryDescription,
+    inLanguage: 'fr',
     author: {
       '@type': 'Organization',
       name: 'Pontenroyans',
     },
     mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: itineraryFaqs.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
   },
 ]
 
@@ -70,14 +85,19 @@ export default function QueFairePage() {
           <div className="mt-8 max-w-4xl">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--text-tertiary)]">Guide de visite</p>
             <h1 className="mt-3 font-display text-[clamp(2.1rem,5vw,4rem)] leading-tight text-[var(--text)]">
-              Que faire à Pont-en-Royans ? Parcours et idées de visite
+              {itineraryTitle}
             </h1>
             <p className="mt-5 text-lg leading-8 text-[var(--text-secondary)]">
+              {itineraryIntro}
+            </p>
+            <p className="mt-3 text-base leading-7 text-[var(--text-secondary)]">
               Choisissez quelques étapes du circuit patrimonial de l’office de tourisme, admirez les maisons suspendues depuis la Bourne et vérifiez les conditions des activités autour du village.
             </p>
           </div>
         </div>
       </section>
+
+      <RoyansItineraries />
 
       <section className="pb-[var(--section-gap)]">
         <div className="container mx-auto max-w-[var(--container)] px-4">
@@ -119,7 +139,7 @@ export default function QueFairePage() {
                 <li>1. Point de vue sur les maisons suspendues et premiere sequence photo.</li>
                 <li>2. Balade dans le village et pause cafe ou dejeuner.</li>
                 <li>3. Passez place du Breuil ; l’exposition du Musée de l’Eau est actuellement fermée pour rénovation. <Link href="/musee-eau-pont-en-royans" className="underline">Voir ce qui reste accessible</Link>.</li>
-                <li>4. Vérifiez les routes avant de poursuivre vers les gorges de la Bourne ou Choranche. <a href="/grotte-de-choranche" className="underline">Grotte de Choranche : fermeture pour travaux et préparation d’une future visite</a>.</li>
+                <li>4. Vérifiez les routes avant de poursuivre vers les gorges de la Bourne ou Choranche. <a href="/grotte-de-choranche" className="underline">Grotte de Choranche : accès et préparation de la visite</a>.</li>
               </ol>
             </article>
 
